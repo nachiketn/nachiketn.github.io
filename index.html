@@ -89,7 +89,7 @@
     <li>Greater Seattle Area, WA</li>
     <li><a href="https://www.linkedin.com/in/nachiketn">LinkedIn</a></li>
   </ul>
-  <p class="summary">Software engineer with 13+ years of experience at Microsoft, Twitch, and Amazon. I lead the design and delivery of AI agent platforms, payments, and data systems. Individual inventor on 1 granted U.S. patent and 1 published patent application.</p>
+  <p class="summary">Senior Software Engineer with 13 years of experience at Microsoft, Twitch, and Amazon. Builds AI agent platforms (multi-agent orchestration, MCP tool integration, agent evaluation, release gates) and payments, fraud detection, and data systems. Sole inventor on 2 patents.</p>
 </header>
 
 <section class="skills">
@@ -111,19 +111,16 @@
     <div class="job-head"><h3>Microsoft</h3><span class="when">Jul 2022 – Present · Redmond, WA</span></div>
     <p class="role">Senior Software Engineer, Service 360</p>
     <ul class="bullets">
-      <li>Built <strong>Agent Factory</strong>, the platform and CLI toolkit that teams use to build, validate, deploy, and host <strong>AI agents</strong>. A config-as-code model gives versioned, reproducible deployments and auto-wires shared tools, knowledge, and MCP integrations. Designed its hybrid <strong>multi-agent orchestration</strong> architecture (Microsoft Agent Framework + Azure Foundry agents): a single entry point for routing, auto-discovery, and streaming responses across heterogeneous agent frameworks, with a native in-process agent runtime, server-owned channel routing, and an AG-UI chat panel.</li>
-      <li>Engineered an <strong>agentic evaluation framework</strong> with deterministic contract validation, confidence-gated semantic grading, and reproducible multi-turn benchmarks (12 KPI scenarios, 71 conversation turns, including 30-turn dialogues). It evaluates contextual follow-ups, clarification, refusal, and answer quality, with LLM-as-judge scoring for groundedness, relevance, and completeness.</li>
-      <li>Integrated change-aware CI/CD validation and opt-in release quality gates, with versioned benchmarks, auditable reports, and fail-closed checks that prevent incomplete evaluations from passing.</li>
-      <li>Built <strong>MCP tools</strong>, an agent, and a skill for agent-driven KPI onboarding. Validation runs on the server, and errors list the valid options so the agent can correct itself. Built a diagnostic skill that lets users find action-item ingestion issues themselves.</li>
-      <li><strong>Pod leader</strong> for a team of engineers reporting on <a href="https://www.microsoft.com/en-us/trust-center/security/secure-future-initiative">critical programs</a> for Microsoft KPIs across security, quality, and compliance — the <strong>most viewed reports internally across Microsoft</strong>. Own planning, strategy, estimation, allocation, and operations.</li>
-      <li>Led a data re-architecture and cleanup of Service 360 reporting. Found and <strong>corrected</strong> historical data processing that caused KPI completion-rate <strong>deviations of ±10.5% to ±25.4%</strong> across programs, affecting about <strong>895K</strong> action items. Re-architected ETL for a <strong>60%</strong> reduction in report load time.</li>
-      <li>Shipped new reports for historical completion rates over KPI and program lifetimes, and for critical personas (security champs), increasing report viewership by <strong>~47%</strong> (<strong>15K viewers/month</strong>).</li>
-      <li><strong>Overhauled the notifications service</strong>: <strong>92%</strong> higher delivery throughput and <strong>98%</strong> better data freshness (13 hours → 10 minutes) for <strong>20K+</strong> engineering leaders.</li>
-      <li>Built stale-KPI detection that finds upstream data issues and alerts owners automatically.</li>
-      <li>Reduced query time for datalake functions by <strong>48%</strong>.</li>
-      <li>Introduced a WSJF-based yearly planning framework that the org adopted. Created the <strong>Operational Readiness Review (ORR)</strong> template and built <strong>ORR Copilot</strong>, an agent plugin that generates a custom ORR from a product spec, design doc, or work items, pre-fills it from evidence files, and reviews a filled ORR for security, monitoring, resilience, testing, and completeness to give a readiness verdict.</li>
-      <li>Built a <strong>Kusto testing</strong> strategy, from an emulator-based POC to a CI-integrated testing framework.</li>
-      <li>Led a learning initiative as the org's Thrive ambassador. Learning became the <strong>most improved engagement metric in the organization</strong>.</li>
+      <li>Built <strong>Agent Factory</strong>, the platform and CLI toolkit that teams use to build, validate, deploy, and host <strong>AI agents</strong>. A config-as-code model gives versioned, reproducible deployments and auto-wires shared tools, knowledge, and MCP integrations. The first production agents now run on it.</li>
+      <li>Designed its hybrid <strong>multi-agent orchestration</strong> architecture (Microsoft Agent Framework + Azure Foundry agents): a single entry point for routing, auto-discovery, and streaming responses across heterogeneous agent frameworks. It includes a native in-process agent runtime, server-owned channel routing, an AG-UI chat panel, and user-delegated (OBO) tool execution over MCP, where server policy, not the prompt, decides if a tool runs as the user.</li>
+      <li>Built the <strong>agent evaluation</strong> framework and its CI/CD gates. Grading runs deterministic checks first, then bounded semantic grading, with a generative LLM judge as fallback. Pull requests validate evaluations offline. Releases evaluate the deployed candidate with its real model, tools, knowledge, and identity, and a failed or incomplete evaluation blocks approval. Benchmarks cover <strong>12 KPI scenarios</strong> and <strong>71 conversation turns</strong>, including 30-turn dialogues, scored for groundedness, relevance, and completeness.</li>
+      <li>Made agent deployments fail-closed: staging is validated before the slot swap and production after it, and startup checks verify each agent's model, schema, tools, and endpoint. Added telemetry and alerts, token-usage reporting, admission controls, and load tests.</li>
+      <li>Introduced a WSJF-based yearly planning framework that the org adopted. Created the <strong>Operational Readiness Review (ORR)</strong> framework and built <strong>ORR Copilot</strong>, an agent plugin that generates a custom ORR from a product spec, design doc, or work items, pre-fills it from evidence files, and reviews a filled ORR from security, monitoring, resilience, testing, and completeness perspectives to give a readiness verdict. Re-architected it from an MCP server to skills and scripts, which removed its main cause of failures.</li>
+      <li>Built <strong>MCP tools</strong>, an agent, and a skill for agent-driven KPI onboarding. Validation runs on the server, and errors list the valid options so the agent can correct itself. Built a self-service Kusto diagnostic skill for the action-item pipeline (<strong>~740</strong> user sessions to date).</li>
+      <li>Prototyped AI-powered code fixes for security and compliance issues and library migrations with OpenAI LLMs, including detection of code block segments to reduce token usage. Encoded recurring code review findings as Roslyn analyzers and CI checks.</li>
+      <li>Lead a pod of <strong>5 engineers</strong> that builds the reports for Microsoft's <a href="https://www.microsoft.com/en-us/trust-center/security/secure-future-initiative">critical programs</a> in security, quality, and compliance, the <strong>most viewed reports internally across Microsoft</strong>. New historical and persona reports increased viewership by <strong>~47%</strong> (<strong>15K</strong> viewers per month).</li>
+      <li>Led the data re-architecture for Service 360 reporting. Corrected historical data processing that caused KPI completion-rate deviations of <strong>±10.5% to ±25.4%</strong> across <strong>~895K</strong> action items. Reduced report load time by <strong>60%</strong> and datalake query time by <strong>48%</strong>.</li>
+      <li>Led an overhaul of the notifications service: <strong>92%</strong> higher delivery throughput and data freshness improved from <strong>13 hours to 10 minutes</strong> for <strong>20K+</strong> engineering leaders.</li>
     </ul>
   </div>
 
@@ -172,16 +169,15 @@
   <h2>Awards</h2>
   <ul class="plain">
     <li>Azure Edge + Platform Impact Award, 2024</li>
-    <li>Applause (Honor) Award, ACI Worldwide, 2013</li>
-    <li>Cheers (Honor) Award, ACI Worldwide, 2012</li>
   </ul>
 </section>
 
   <section>
-  <h2>Peer Review</h2>
+  <h2>Service</h2>
   <!-- Add one <li> for each role. Pattern: Role, short venue name year (full name, parent conference). -->
   <ul class="plain">
     <li>Program Committee Member, AgenticDev 2026 (1st International Workshop on Agentic AI for Next-Generation Software Development, co-located with IEEE/ACM ASE 2026)</li>
+    <li>Peer reviewer, conference paper submissions</li>
   </ul>
 </section>
   
